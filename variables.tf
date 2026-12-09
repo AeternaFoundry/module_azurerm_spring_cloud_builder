@@ -10,6 +10,12 @@ Required:
     - stack (block):
         - id (required)
         - version (required)
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -23,6 +29,12 @@ EOT
       id      = string
       version = string
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

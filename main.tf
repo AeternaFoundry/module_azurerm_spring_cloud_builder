@@ -16,5 +16,15 @@ resource "azurerm_spring_cloud_builder" "spring_cloud_builders" {
     id      = each.value.stack.id
     version = each.value.stack.version
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
